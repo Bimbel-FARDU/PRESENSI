@@ -108,6 +108,8 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Panel Mode Simulasi (Tersembunyi sampai PIN Admin dimasukkan) -->
                 <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 hidden" id="simulationPanel">
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">Mode Admin</span>
@@ -331,7 +333,7 @@
     <script>
         // --- KONFIGURASI DEFAULT ---
         // Ubah PIN Admin di bawah ini sesuai keinginan Anda
-        const ADMIN_PIN = 'fardu2027';
+        const ADMIN_PIN = 'dlsfm2027';
         let isAdminUnlocked = false;
 
         const STORAGE_KEYS = {
@@ -365,7 +367,6 @@
         // --- INISIALISASI ---
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            // Muat cache karyawan jika ada
             const cachedEmp = localStorage.getItem(STORAGE_KEYS.EMPLOYEES_CACHE);
             if (cachedEmp) {
                 try {
@@ -381,7 +382,6 @@
             setInterval(updateClockWITA, 1000);
             checkLocation();
 
-            // Sinkronisasi daftar karyawan & tutor terbaru dari Spreadsheet
             setTimeout(() => syncEmployeesFromSheet(false), 600);
         });
 
@@ -528,7 +528,7 @@
                     isWithinRadius = false;
                     currentDistance = null;
                     currentCoords = null;
-                    updateLocationUI('error', 'Gagal Mengakses Lokasi', 'Pastikan GPS aktif & izin lokasi diberikan. Anda juga bisa mencoba Mode Simulasi.');
+                    updateLocationUI('error', 'Gagal Mengakses Lokasi', 'Pastikan GPS aktif & izin lokasi diberikan.');
                     updateAttendanceButtons();
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
@@ -883,7 +883,6 @@
             if (entered === ADMIN_PIN) {
                 isAdminUnlocked = true;
                 closeAdminPinModal();
-                // Tampilkan panel Mode Simulasi khusus Admin
                 document.getElementById('simulationPanel').classList.remove('hidden');
                 showToast('Mode Admin aktif. Pengaturan & Simulasi terbuka.', 'success');
                 openSettingsModal();
